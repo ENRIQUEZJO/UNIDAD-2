@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="AppRastreo.Views.UbicacionPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Mi Ubicación">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="15">
+
+            <Label
+                Text="Ubicación Actual"
+                FontSize="25"
+                HorizontalOptions="Center"/>
+
+            <Label
+                x:Name="lblLatitud"
+                Text="Latitud:"/>
+
+            <Label
+                x:Name="lblLongitud"
+                Text="Longitud:"/>
+
+            <Label
+                x:Name="lblFecha"
+                Text="Fecha:"/>
+
+            <Button
+                Text="Obtener Ubicación"
+                Clicked="BtnUbicacion_Clicked"/>
+
+            <Button
+                Text="Compartir Ubicación"
+                Clicked="BtnCompartir_Clicked"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>
