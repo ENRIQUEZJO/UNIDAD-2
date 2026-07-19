@@ -1,43 +1,25 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
-    x:Class="AppRastreo.Views.UbicacionPage"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Mi Ubicación">
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppRastreo.Views.UbicacionPage"
+             Title="Mi Ubicación"
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps">
 
     <ScrollView>
+        <VerticalStackLayout Spacing="15" Padding="20">
 
-        <VerticalStackLayout
-            Padding="30"
-            Spacing="15">
+            <Label x:Name="lblLatitud" Text="Latitud: 0.0" FontSize="18" HorizontalOptions="Center" />
+            <Label x:Name="lblLongitud" Text="Longitud: 0.0" FontSize="18" HorizontalOptions="Center" />
+            <Label x:Name="lblFecha" Text="Fecha: --/--/----" FontSize="14" HorizontalOptions="Center" TextColor="Gray" />
 
-            <Label
-                Text="Ubicación Actual"
-                FontSize="25"
-                HorizontalOptions="Center"/>
+            <Frame CornerRadius="10" Padding="0" IsClippedToBounds="True" HeightRequest="350">
+                <maps:Map x:Name="mapaUsuario" 
+                          IsShowingUser="True" />
+            </Frame>
 
-            <Label
-                x:Name="lblLatitud"
-                Text="Latitud:"/>
-
-            <Label
-                x:Name="lblLongitud"
-                Text="Longitud:"/>
-
-            <Label
-                x:Name="lblFecha"
-                Text="Fecha:"/>
-
-            <Button
-                Text="Obtener Ubicación"
-                Clicked="BtnUbicacion_Clicked"/>
-
-            <Button
-                Text="Compartir Ubicación"
-                Clicked="BtnCompartir_Clicked"/>
+            <Button x:Name="btnUbicacion" Text="Obtener Ubicación" Clicked="BtnUbicacion_Clicked" />
+            <Button x:Name="btnCompartir" Text="Compartir Ubicación" Clicked="BtnCompartir_Clicked" />
 
         </VerticalStackLayout>
-
     </ScrollView>
-
 </ContentPage>

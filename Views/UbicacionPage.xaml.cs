@@ -1,4 +1,6 @@
 using AppRastreo.Services;
+using Microsoft.Maui.Controls.Maps;
+using Microsoft.Maui.Maps;
 
 namespace AppRastreo.Views;
 
@@ -66,6 +68,32 @@ public partial class UbicacionPage : ContentPage
             await _locationService.GuardarUbicacionAsync(
                 _latitud,
                 _longitud);
+            // =========================================================================
+            // 4. NUEVO CÓDIGO: ACTUALIZAR EL MAPA VISUAL
+            // =========================================================================
+
+            // Creamos la ubicación compatible con el mapa
+            Location posicionMapa = new Location(_latitud, _longitud);
+
+            // Movemos la cámara del mapa hacia tus coordenadas con un radio de 500 metros
+            mapaUsuario.MoveToRegion(MapSpan.FromCenterAndRadius(posicionMapa, Distance.FromMeters(500)));
+
+            // Limpiamos pines anteriores para que no se llene el mapa si presionas el botón muchas veces
+            mapaUsuario.Pins.Clear();
+
+            // Creamos el nuevo marcador
+            var pinUbicacion = new Pin
+            {
+                Label = "Ubicación Actual",
+                Address = $"Lat: {_latitud:F4}, Lon: {_longitud:F4}",
+                Type = PinType.Place,
+                Location = posicionMapa
+            };
+
+            // Añadimos el pin al mapa
+            mapaUsuario.Pins.Add(pinUbicacion);
+
+            // =========================================================================
 
             await DisplayAlert(
                 "Éxito",

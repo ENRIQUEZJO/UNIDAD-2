@@ -8,14 +8,6 @@ public class LocationService
     {
         try
         {
-            // Intentar obtener la última ubicación conocida
-            var ultimaUbicacion =
-                await Geolocation.Default.GetLastKnownLocationAsync();
-
-            if (ultimaUbicacion != null)
-                return ultimaUbicacion;
-
-            // Obtener ubicación actual
             var request = new GeolocationRequest(
                 GeolocationAccuracy.Best,
                 TimeSpan.FromSeconds(30));
@@ -25,10 +17,21 @@ public class LocationService
 
             return ubicacion;
         }
+        catch (FeatureNotSupportedException)
+        {
+            throw new Exception("El GPS no es compatible con este dispositivo.");
+        }
+        catch (FeatureNotEnabledException)
+        {
+            throw new Exception("El GPS está desactivado. Actívalo en la configuración del dispositivo.");
+        }
+        catch (PermissionException)
+        {
+            throw new Exception("No se otorgaron los permisos de ubicación.");
+        }
         catch (Exception ex)
         {
-            throw new Exception(
-                $"Error obteniendo ubicación: {ex.Message}");
+            throw new Exception($"Error obteniendo ubicación: {ex.Message}");
         }
     }
 
