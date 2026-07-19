@@ -11,7 +11,8 @@ namespace AppRastreo
 
             builder
                 .UseMauiApp<App>()
-                .UseMauiCommunityToolkit();
+                .UseMauiCommunityToolkit()
+                .UseMauiMaps();
 
             return builder.Build();
         }
